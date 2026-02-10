@@ -6,6 +6,7 @@ import pic3 from '../assets/pic3.jpeg'
 import pic4 from '../assets/pic4.jpeg'
 import pic5 from '../assets/pic5.jpeg'
 import pic6 from '../assets/pic6.jpeg'
+import song from '../assets/zvikomborero.mp3'
 
 
 function Home() {
@@ -57,96 +58,53 @@ function Home() {
     setScrollProgress(progress)
   }
 
-  useEffect(() => {
-    const audio = audioRef.current
-    if (!audio) return
+ 
 
-    audio.volume = 0.9
-    audio.muted = true // required for most autoplay policies
+   const hasStartedRef = useRef(false)
 
-    let listenersAttached = false
+useEffect(() => {
+  const audio = audioRef.current
+  if (!audio) return
 
-    const handleUserGesture = async () => {
-      try {
-        if (audio.paused) {
-          await audio.play()
-        }
-        // fade in sound shortly after user gesture
-        setTimeout(() => {
-          audio.muted = false
-        }, 100)
-      } catch {
-        // still blocked; nothing else we can do
-      } finally {
-        if (listenersAttached) {
-          window.removeEventListener('click', handleUserGesture)
-          window.removeEventListener('touchstart', handleUserGesture)
-          window.removeEventListener('mousemove', handleUserGesture)
-          window.removeEventListener('pointerdown', handleUserGesture)
-          window.removeEventListener('keydown', handleUserGesture)
-          window.removeEventListener('wheel', handleUserGesture)
-          listenersAttached = false
-        }
-      }
+  audio.volume = 0.9
+
+  const unlockAudio = async () => {
+    if (hasStartedRef.current) return
+
+    try {
+      await audio.play()
+      hasStartedRef.current = true
+
+      window.removeEventListener('click', unlockAudio)
+      window.removeEventListener('touchstart', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
+    } catch (err) {
+      console.warn('Audio still blocked', err)
     }
+  }
 
-    const enableInteractionFallback = () => {
-      if (listenersAttached) return
-      listenersAttached = true
-      window.addEventListener('click', handleUserGesture)
-      window.addEventListener('touchstart', handleUserGesture)
-      window.addEventListener('mousemove', handleUserGesture)
-      window.addEventListener('pointerdown', handleUserGesture)
-      window.addEventListener('keydown', handleUserGesture)
-      window.addEventListener('wheel', handleUserGesture)
-    }
+  window.addEventListener('click', unlockAudio)
+  window.addEventListener('touchstart', unlockAudio)
+  window.addEventListener('keydown', unlockAudio)
 
-    const tryStart = async () => {
-      try {
-        if (audio.paused) {
-          await audio.play()
-        }
-        // If playback started (usually allowed while muted), unmute after a short delay
-        if (!audio.paused) {
-          setTimeout(() => {
-            audio.muted = false
-          }, 100)
-        } else {
-          // If still paused after a successful promise, rely on user interaction
-          enableInteractionFallback()
-        }
-      } catch {
-        // Browser blocked autoplay: fall back to user interaction
-        enableInteractionFallback()
-      }
-    }
+  return () => {
+    window.removeEventListener('click', unlockAudio)
+    window.removeEventListener('touchstart', unlockAudio)
+    window.removeEventListener('keydown', unlockAudio)
+    // 🚫 DO NOT pause here
+  }
+}, [])
 
-    // Always wire user-interaction fallback immediately,
-    // in case autoplay is inconsistent across refreshes.
-    enableInteractionFallback()
-    tryStart()
 
-    return () => {
-      if (listenersAttached) {
-        window.removeEventListener('click', handleUserGesture)
-        window.removeEventListener('touchstart', handleUserGesture)
-        window.removeEventListener('mousemove', handleUserGesture)
-        window.removeEventListener('pointerdown', handleUserGesture)
-        window.removeEventListener('keydown', handleUserGesture)
-        window.removeEventListener('wheel', handleUserGesture)
-      }
-      audio.pause()
-    }
-  }, [])
+
 
   return (
     <div className="w-full min-h-screen overflow-hidden bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center relative">
       <audio
         ref={audioRef}
-        src="/zvikomborero.mp4"
-        autoPlay
+        src={song}
+        
         loop
-        muted
         playsInline
         className="hidden"
       />
@@ -280,6 +238,7 @@ function Home() {
           border: 1px solid rgba(255,255,255,0.06);
           border-radius: 20px;
           padding: 28px;
+          margin: 15px;
           box-shadow: 0 8px 40px rgba(2,6,23,0.6);
         }
 
@@ -306,6 +265,11 @@ function Home() {
         }
 
         /* Scrollable love letter */
+        .txt{
+          font-size: 18px;
+          line-height: 1.6;
+          
+        }
         .scrollable-paragraph {
           margin-bottom: 32px;
           margin-top: 32px;
@@ -374,7 +338,11 @@ function Home() {
 
       {/* Main content */}
       <div className={`content relative z-10 max-w-3xl px-6 sm:px-8 text-center transition-all duration-500 ${clicked ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}>
-        
+         <div className=" w-full mt-4">
+              <h1 className="txt text-pink-400 font-bold text-4xl sm:text-5xl">
+                🥰Click anywhere before reading🥰
+              </h1>
+            </div>
           <ImageTrail
             key={clicked ? 'clicked' : 'default'}
             items={[
@@ -391,10 +359,12 @@ function Home() {
             variant={4}
           />
         
-        <div className="main-panel mx-auto">
-          <div className="flex flex-col lg:flex-row items-center gap-8">
+        <div className="main-panel mx-auto ">
+          <div className="flex flex-col lg:flex-row items-center gap-8 ">
+            
             <div className="flex-1 text-left">
               <div className="flex items-center gap-3 mb-4">
+               
                 <div className="feature-badge">💖</div>
                 <span className="text-sm uppercase tracking-wide text-pink-200 font-semibold ">Dear  Kazen</span>
               </div>
@@ -402,6 +372,7 @@ function Home() {
               
 
               <div className="mb-6 max-w-xl">
+                
                 <div
                   className="scrollable-paragraph "
                   onScroll={handleLetterScroll}
