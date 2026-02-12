@@ -517,7 +517,7 @@ useEffect(() => {
               <div className="accent-line" />
 
               <p className="text-gray-600 mt-3 text-base sm:text-lg">
-                This moment means the world thank you for saying yes. Let's make a memory tonight.
+                This moment means the world thank you for saying yes. Let's make memory new memorires together.
               </p>
 
               <div className="flex justify-center gap-3 mt-6 text-3xl text-purple-500 font-bold">
