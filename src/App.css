@@ -2,13 +2,17 @@
 
 @theme {
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
-  --color-aura-bg: #ffffff;
-  --color-aura-muted: #fafafa;
-  --color-aura-subtle: #f5f5f5;
-  --color-aura-border: #e6e6e6;
-  --color-aura-text: #171717;
-  --color-aura-secondary: #737373;
-  --color-aura-ink: #333333;
-  --color-aura-deep: #1a1a1a;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  --color-aura-bg: #fbf7f4;
+  --color-aura-muted: #f7f0eb;
+  --color-aura-subtle: #f0e6df;
+  --color-aura-border: #e8d8d0;
+  --color-aura-text: #2a1f1c;
+  --color-aura-secondary: #8a6f68;
+  --color-aura-ink: #5c3d48;
+  --color-aura-deep: #4a2c35;
+  --color-aura-rose: #c45b74;
+  --color-aura-blush: #f3d6de;
   --ease-aura: cubic-bezier(0.32, 0.72, 0, 1);
 }

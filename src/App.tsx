@@ -1,19 +1,27 @@
 import './App.css'
 import { useState } from 'react'
-import Splash from './commponents/Splash'
+import Welcome from './commponents/Welcome'
 import Home from './commponents/Home'
+import PageFlip from './commponents/PageFlip'
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true)
+  const [opened, setOpened] = useState(false)
+  const [direction, setDirection] = useState<'forward' | 'back'>('forward')
+
+  const openBook = () => {
+    setDirection('forward')
+    setOpened(true)
+  }
+
+  const backToCover = () => {
+    setDirection('back')
+    setOpened(false)
+  }
 
   return (
-    <>
-      {showSplash ? (
-        <Splash onFinish={() => setShowSplash(false)} duration={3500} />
-      ) : (
-        <Home />
-      )}
-    </>
+    <PageFlip pageKey={opened ? 'letter' : 'cover'} direction={direction}>
+      {opened ? <Home onBackToCover={backToCover} /> : <Welcome onOpen={openBook} />}
+    </PageFlip>
   )
 }
 
