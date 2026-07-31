@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Heart, BookOpen } from '@phosphor-icons/react'
 import dancel from '../assets/dancel.jpeg'
 import pic5 from '../assets/pic5.jpeg'
+import AmbientHearts from './AmbientHearts'
+import { dedicationDate, daysTogether } from '../loveData'
 
 type Props = {
   onOpen: () => void
@@ -9,6 +11,7 @@ type Props = {
 
 export default function Welcome({ onOpen }: Props) {
   const [visible, setVisible] = useState(false)
+  const days = daysTogether()
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -17,7 +20,6 @@ export default function Welcome({ onOpen }: Props) {
 
   return (
     <div className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
-      {/* Soft blush orbs */}
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-aura-blush/50 blur-3xl"
@@ -26,13 +28,13 @@ export default function Welcome({ onOpen }: Props) {
         aria-hidden
         className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-aura-subtle blur-3xl"
       />
+      <AmbientHearts />
 
       <div
         className={`relative z-10 w-full max-w-md transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] sm:max-w-lg ${
           visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
         }`}
       >
-        {/* Physical book cover */}
         <div
           className="relative overflow-hidden rounded-[22px] border border-aura-border bg-gradient-to-br from-[#fff9f6] via-[#fbf3ef] to-[#f3e4dc]"
           style={{
@@ -40,7 +42,6 @@ export default function Welcome({ onOpen }: Props) {
               '0 30px 60px rgba(74, 44, 53, 0.14), 0 8px 20px rgba(74, 44, 53, 0.08), inset 0 1px 0 rgba(255,255,255,0.7)',
           }}
         >
-          {/* Spine */}
           <div
             aria-hidden
             className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#4a2c35] via-[#6b3f4c] to-transparent opacity-90 sm:w-4"
@@ -58,8 +59,7 @@ export default function Welcome({ onOpen }: Props) {
               <Heart weight="fill" className="size-3.5 text-aura-rose" />
             </div>
 
-            {/* Portrait heart duo */}
-            <div className="relative mx-auto mt-8 flex w-full max-w-[280px] items-end justify-center gap-[-12px]">
+            <div className="relative mx-auto mt-8 flex w-full max-w-[280px] items-end justify-center">
               <div
                 className="relative z-10 -mr-4 overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_12px_30px_rgba(74,44,53,0.16)]"
                 style={{ width: '48%' }}
@@ -98,9 +98,12 @@ export default function Welcome({ onOpen }: Props) {
               <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-aura-secondary">
                 A little book of us. Letters, laughter and every soft reason I choose you.
               </p>
+              <p className="mt-4 font-display text-base italic text-aura-rose">
+                {days} days of us · {dedicationDate}
+              </p>
             </div>
 
-            <div className="mx-auto mt-8 flex max-w-xs items-center gap-3">
+            <div className="mx-auto mt-6 flex max-w-xs items-center gap-3">
               <div className="h-px flex-1 bg-aura-border" />
               <span className="font-display text-lg italic text-aura-rose">always</span>
               <div className="h-px flex-1 bg-aura-border" />

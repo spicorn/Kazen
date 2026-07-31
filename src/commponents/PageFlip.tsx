@@ -22,24 +22,34 @@ export default function PageFlip({
   const [phase, setPhase] = useState<'idle' | 'exit' | 'enter'>('idle')
   const [activeDir, setActiveDir] = useState<Direction>(direction)
   const childrenRef = useRef(children)
+  const committedRef = useRef(children)
+  const renderKeyRef = useRef(renderKey)
   const timers = useRef<number[]>([])
 
   childrenRef.current = children
+  renderKeyRef.current = renderKey
+
+  // Keep a live snapshot while settled so interactions (reasons, etc.) stay fresh
+  const isSettled = phase === 'idle' && pageKey === renderKey
+  if (isSettled) {
+    committedRef.current = children
+  }
 
   useEffect(() => {
-    if (pageKey === renderKey) {
-      setContent(childrenRef.current)
-      return
-    }
+    // Only react to pageKey / direction / duration — not renderKey.
+    // Including renderKey cleared the settle timer and left phase stuck on "enter".
+    if (pageKey === renderKeyRef.current) return
 
     timers.current.forEach((id) => window.clearTimeout(id))
     timers.current = []
 
     setActiveDir(direction)
+    setContent(committedRef.current)
     setPhase('exit')
 
     const exitTimer = window.setTimeout(() => {
       setContent(childrenRef.current)
+      committedRef.current = childrenRef.current
       setRenderKey(pageKey)
       setPhase('enter')
     }, durationMs * 0.55)
@@ -53,7 +63,7 @@ export default function PageFlip({
     return () => {
       timers.current.forEach((id) => window.clearTimeout(id))
     }
-  }, [pageKey, direction, durationMs, renderKey])
+  }, [pageKey, direction, durationMs])
 
   const animClass =
     phase === 'exit'
@@ -74,7 +84,7 @@ export default function PageFlip({
         style={{ boxShadow: 'inset 0 0 0 1px rgba(232, 216, 208, 0.8)' }}
       />
       <div className={`book-page relative h-full min-h-[100dvh] w-full ${animClass}`}>
-        {content}
+        {isSettled ? children : content}
       </div>
     </div>
   )

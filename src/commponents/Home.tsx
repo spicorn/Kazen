@@ -3,6 +3,7 @@ import { ArrowRight, Heart } from '@phosphor-icons/react'
 import ImageTrail from './ImageTrail'
 import LoveJourney from './LoveJourney'
 import PageFlip from './PageFlip'
+import MusicDock from './MusicDock'
 import pic1 from '../assets/pic1.jpeg'
 import pic2 from '../assets/pic2.jpeg'
 import pic3 from '../assets/pic3.jpeg'
@@ -13,7 +14,10 @@ import song from '../assets/zvikomborero.mp3'
 
 const trailItems = [pic1, pic2, pic3, pic4, pic5, pic6, pic4, pic2]
 
-const letter = `I do not even know where to start because words feel so small when I try to describe how I feel about you. Sometimes I just stare at your pictures and wonder how someone like me got so lucky to have someone like you. You have been my peace in chaos, my calm in storms and my reason to smile even on days when I feel completely lost.
+const letterLead =
+  'I do not even know where to start because words feel so small when I try to describe how I feel about you. Sometimes I just stare at your pictures and wonder how someone like me got so lucky to have someone like you. You have been my peace in chaos, my calm in storms and my reason to smile even on days when I feel completely lost.'
+
+const letterRest = `
 
 Do you remember the first time we really talked? I did not know that day would change my life forever. I did not know that one day, your voice would become the sound that keeps me going, that your name would be the one I whisper to myself when I feel like giving up. You did not just walk into my life, you walked into my soul, quietly, softly and made a home there.
 
@@ -36,6 +40,9 @@ function Home({ onBackToCover }: Props) {
   const [flipDir, setFlipDir] = useState<'forward' | 'back'>('forward')
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [typed, setTyped] = useState('')
+  const [leadDone, setLeadDone] = useState(false)
   const hasStartedRef = useRef(false)
 
   const openJourney = () => {
@@ -59,6 +66,21 @@ function Home({ onBackToCover }: Props) {
   }
 
   useEffect(() => {
+    let i = 0
+    const tick = () => {
+      i += 1
+      setTyped(letterLead.slice(0, i))
+      if (i < letterLead.length) {
+        timer = window.setTimeout(tick, 16)
+      } else {
+        setLeadDone(true)
+      }
+    }
+    let timer = window.setTimeout(tick, 280)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
     audio.volume = 0.9
@@ -68,6 +90,7 @@ function Home({ onBackToCover }: Props) {
       try {
         await audio.play()
         hasStartedRef.current = true
+        setPlaying(true)
         window.removeEventListener('click', unlockAudio)
         window.removeEventListener('touchstart', unlockAudio)
         window.removeEventListener('keydown', unlockAudio)
@@ -87,8 +110,25 @@ function Home({ onBackToCover }: Props) {
     }
   }, [])
 
+  const toggleMusic = async () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (playing) {
+      audio.pause()
+      setPlaying(false)
+      return
+    }
+    try {
+      await audio.play()
+      hasStartedRef.current = true
+      setPlaying(true)
+    } catch (err) {
+      console.warn('Could not play', err)
+    }
+  }
+
   const letterPage = (
-    <div className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-3 py-8 sm:px-6">
+    <div className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-3 py-8 pb-24 sm:px-6">
       {view === 'letter' && <ImageTrail key="trail" items={trailItems} variant={4} />}
 
       <div className="relative z-10 w-full max-w-3xl">
@@ -138,7 +178,11 @@ function Home({ onBackToCover }: Props) {
                     }}
                   >
                     <p className="whitespace-pre-line text-[15px] leading-[1.8] text-aura-text/90 sm:text-base">
-                      {letter}
+                      {typed}
+                      {!leadDone && (
+                        <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[2px] bg-aura-rose align-baseline animate-pulse" />
+                      )}
+                      {leadDone && letterRest}
                     </p>
 
                     <div className="pointer-events-none absolute inset-0">
@@ -208,12 +252,17 @@ function Home({ onBackToCover }: Props) {
   return (
     <div className="relative min-h-[100dvh] w-full">
       <audio ref={audioRef} src={song} loop playsInline className="hidden" />
+      {view === 'letter' && <MusicDock playing={playing} onToggle={toggleMusic} />}
 
       <PageFlip pageKey={view} direction={flipDir}>
         {view === 'letter' ? (
           letterPage
         ) : (
-          <LoveJourney onBack={backToLetter} />
+          <LoveJourney
+            onBack={backToLetter}
+            playing={playing}
+            onToggleMusic={toggleMusic}
+          />
         )}
       </PageFlip>
     </div>

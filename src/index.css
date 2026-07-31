@@ -146,11 +146,107 @@ button:focus-visible {
   }
 }
 
+/* Soft ambient hearts on the cover */
+.ambient-heart {
+  animation-name: float-heart;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 12px), -110vh, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Tap hearts on journey pages */
+.tap-heart {
+  animation: tap-pop 0.9s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  margin-left: -0.5rem;
+  margin-top: -0.5rem;
+}
+
+@keyframes tap-pop {
+  0% {
+    transform: translateY(0) scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-56px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Closing heart burst */
+.burst-heart {
+  animation: burst-out 1.35s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes burst-out {
+  0% {
+    transform: rotate(var(--angle)) translateY(0) scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateY(calc(var(--dist) * -1)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Music equalizer bars */
+.music-bar {
+  display: inline-block;
+  height: 4px;
+  animation: music-bounce 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes music-bounce {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 12px;
+  }
+}
+
+.gate-shake {
+  animation: gate-shake 0.45s ease;
+}
+
+@keyframes gate-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-page.is-flip-forward,
   .book-page.is-flip-back,
   .book-page.is-enter-forward,
   .book-page.is-enter-back {
+    animation: none !important;
+  }
+
+  .ambient-heart,
+  .tap-heart,
+  .burst-heart,
+  .music-bar,
+  .gate-shake {
     animation: none !important;
   }
 
