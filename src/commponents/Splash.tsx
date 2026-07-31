@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Heart } from '@phosphor-icons/react'
 import dancel from '../assets/dancel.jpeg'
 
 type Props = {
@@ -7,43 +8,83 @@ type Props = {
 }
 
 export default function Splash({ onFinish, duration = 3500 }: Props) {
+  const [visible, setVisible] = useState(false)
+
   useEffect(() => {
+    const enter = requestAnimationFrame(() => setVisible(true))
     const t = setTimeout(onFinish, duration)
-    return () => clearTimeout(t)
+    return () => {
+      cancelAnimationFrame(enter)
+      clearTimeout(t)
+    }
   }, [onFinish, duration])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-linear-to-br from-slate-900 via-purple-900 to-pink-900">
-      <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-r from-pink-600/30 via-rose-500/15 to-transparent opacity-60"></div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-aura-bg">
+      {/* Aura framing rails */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-[8%] w-px bg-aura-border hidden sm:block"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-[8%] w-px bg-aura-border hidden sm:block"
+      />
 
-        <div className="relative z-10 max-w-3xl text-center px-6">
-          <div className="mx-auto w-40 h-40 sm:w-56 sm:h-56 rounded-3xl  shadow-2xl flex items-center justify-center transform -rotate-6">
-            <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-4xl sm:text-5xl"><img src={dancel} alt="" className='w-full h-full object-cover rounded-full' /></div>
+      <div
+        className={`relative z-10 w-full max-w-xl px-6 text-center transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        }`}
+      >
+        <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.15em] text-aura-secondary">
+          A letter for you
+        </p>
+
+        {/* Double-bezel photo frame with corner anchors */}
+        <div className="mx-auto w-fit rounded-[12px] border border-aura-border bg-aura-subtle p-1.5">
+          <div className="relative overflow-hidden rounded-[8px] bg-aura-deep">
+            <img
+              src={dancel}
+              alt=""
+              className="h-44 w-44 object-cover sm:h-52 sm:w-52"
+            />
+            {/* Corner anchors */}
+            <span className="absolute left-1.5 top-1.5 h-1.5 w-1.5 bg-white/80" />
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 bg-white/80" />
+            <span className="absolute bottom-1.5 left-1.5 h-1.5 w-1.5 bg-white/80" />
+            <span className="absolute bottom-1.5 right-1.5 h-1.5 w-1.5 bg-white/80" />
           </div>
-
-          <h1 className="mt-8 text-4xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow-xl">
-            <span className="block">Will you be my valentines</span>
-            <span className="block text-pink-300">Yours Suspect</span>
-          </h1>
-
-          <p className="mt-4 text-sm sm:text-base text-white/80 max-w-xl mx-auto">
-             Take a breath  take your time to read it. Get ready.....
-          </p>
         </div>
 
-        {/* floating hearts */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-10 top-20 text-2xl opacity-80 animate-animate-float">💖</div>
-          <div className="absolute right-16 top-32 text-3xl opacity-70 animate-animate-float animation-delay-200">💗</div>
-          <div className="absolute left-1/2 bottom-24 -translate-x-1/2 text-4xl opacity-60 animate-animate-float animation-delay-400">🌹</div>
+        <h1 className="mt-10 text-[clamp(2rem,6vw,3.75rem)] font-medium leading-none tracking-[-0.02em] text-aura-text">
+          Will you be my valentine
+        </h1>
+
+        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-aura-secondary">
+          <Heart weight="fill" className="size-3.5 text-aura-ink" />
+          Yours Suspect
+        </p>
+
+        <p className="mx-auto mt-6 max-w-sm text-sm leading-relaxed text-aura-secondary">
+          Take a breath. Click anywhere to unlock the letter, then read at your own pace.
+        </p>
+
+        {/* Progress hairline */}
+        <div className="mx-auto mt-12 h-px w-32 overflow-hidden bg-aura-border">
+          <div
+            className="h-full origin-left bg-aura-ink"
+            style={{
+              animation: `splash-progress ${duration}ms linear forwards`,
+            }}
+          />
         </div>
       </div>
+
       <style>{`
-        @keyframes floatUp { 0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)} }
-        .animate-animate-float{ animation: floatUp 3.5s ease-in-out infinite; }
-        .animation-delay-200{ animation-delay: .2s }
-        .animation-delay-400{ animation-delay: .4s }
+        @keyframes splash-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
       `}</style>
     </div>
   )
