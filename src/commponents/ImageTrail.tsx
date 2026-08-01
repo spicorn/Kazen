@@ -1212,15 +1212,17 @@ export default function ImageTrail({ items = [], variant = 1 }: ImageTrailProps)
     if (!containerRef.current) return;
     const container = containerRef.current;
     const Cls = variantMap[variant] || variantMap[1];
-    const instance = new Cls(container) as { render: () => void };
-    let alive = true;
-    const proto = Object.getPrototypeOf(instance) as { render: (this: unknown) => void };
-    const original = proto.render;
+    const instance = new Cls(container) as unknown as {
+      render: (this: unknown) => void
+    }
+    let alive = true
+    const proto = Object.getPrototypeOf(instance) as { render: (this: unknown) => void }
+    const original = proto.render
 
     instance.render = function (this: unknown) {
-      if (!alive) return;
-      original.call(this);
-    };
+      if (!alive) return
+      original.call(this)
+    }
 
     return () => {
       alive = false;
