@@ -16,12 +16,12 @@ import {
   timeline,
   vow,
 } from '../loveData'
-import pic1 from '../assets/pic1.jpeg'
-import pic2 from '../assets/pic2.jpeg'
-import pic3 from '../assets/pic3.jpeg'
-import pic5 from '../assets/pic5.jpeg'
-import pic6 from '../assets/pic6.jpeg'
-import dancel from '../assets/dancel.jpeg'
+import pic1 from '../assets/pic1.jpg'
+import pic2 from '../assets/pic2.jpg'
+import pic3 from '../assets/pic3.jpg'
+import pic5 from '../assets/pic5.jpg'
+import pic6 from '../assets/pic6.jpg'
+import dancel from '../assets/dancel.jpg'
 
 type Props = {
   onBack: () => void

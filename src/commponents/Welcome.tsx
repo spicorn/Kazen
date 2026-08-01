@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Heart, BookOpen } from '@phosphor-icons/react'
-import dancel from '../assets/dancel.jpeg'
-import pic5 from '../assets/pic5.jpeg'
+import dancel from '../assets/dancel.jpg'
+import pic5 from '../assets/pic5.jpg'
 import AmbientHearts from './AmbientHearts'
 import { dedicationDate, daysTogether } from '../loveData'
 
