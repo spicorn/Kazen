@@ -15,21 +15,21 @@ import song from '../assets/zvikomborero.mp3'
 const trailItems = [pic1, pic2, pic3, pic4, pic5, pic6, pic4, pic2]
 
 const letterLead =
-  'I do not even know where to start because words feel so small when I try to describe how I feel about you. Sometimes I just stare at your pictures and wonder how someone like me got so lucky to have someone like you. You have been my peace in chaos, my calm in storms and my reason to smile even on days when I feel completely lost.'
+  'I do not even know where to start because words feel so small when I try to describe how I feel about you. It has only been almost a month, and somehow you already feel like the softest part of my days. Sometimes I just stare at your pictures and wonder how someone like me got so lucky to meet someone like you. You have been my peace in the chaos, my calm, and my reason to smile even on the days I feel completely lost.'
 
 const letterRest = `
 
-Do you remember the first time we really talked? I did not know that day would change my life forever. I did not know that one day, your voice would become the sound that keeps me going, that your name would be the one I whisper to myself when I feel like giving up. You did not just walk into my life, you walked into my soul, quietly, softly and made a home there.
+Do you remember the first time we really talked? That was only a month ago, and I did not know one conversation could change my life. I did not know your voice would become the sound that keeps me going, or that your name would be the one I whisper when a day feels heavy. You did not just walk into my life. You walked in quietly, softly, and already made a home there.
 
-There are nights when I lie awake thinking about you(a lot ufunge), about everything we have shared the laughter, the small arguments, the tears and the apologies. And I realize that no matter how hard life gets, I never want to go through a single day without you in it. You have taught me what love truly feels like not just butterflies or excitement, but the kind of love that stays, that forgives, that understands.
+There are nights when I lie awake thinking about you (a lot, ufunge). About this short, sweet month. The laughter, the late talks, the way something so new can feel this sure. And I realize I do not want a single day of what comes next without you in it. You are teaching me what love feels like. Not only butterflies, but the kind that stays, that is gentle, that understands.
 
-Sometimes I am scared, you know? Scared of losing you. Scared that one day, life might take us in different directions. But even if it ever does, I want you to remember this: I will always carry you with me in my words, in my thoughts and in my heart. You are not just my friend; you are a part of who I am.
+Sometimes I am scared, you know? Scared because this is still so new, and already I cannot imagine it any other way. Scared of losing someone I only just found. But I want you to remember this: I will carry you with me in my words, in my thoughts, and in my heart. You are not just someone I met a month ago. You are already a part of who I am becoming.
 
-If I could, I would wrap every moment we have shared in a box and keep it close forever. Every laugh, every hug, every "I love you" whispered between breaths. they are pieces of my heart now, all belonging to you.
+If I could, I would wrap this first month in a box and keep it close forever. Every laugh, every look, every "I love you" still new between us. They are pieces of my heart now, all belonging to you.
 
-And maybe one day when you read this again, I want you to remember, I did not love you for how beautiful you are, though you are breathtaking, I loved you for how you made me feel. For how you looked at me like I was enough. For how you stood by me when you did not have to. For how you loved me even when I did not love myself enough.
+And maybe one day when you read this again, I want you to remember, I did not love you only because you are beautiful, though you are breathtaking. I loved you for how you made me feel in these first weeks. For how you looked at me like I was enough. For how you chose me when you did not have to. For how quickly you made me feel loved.
 
-So if ever you doubt it even for a second just know this, you have changed me in ways I can never explain. You have made me softer, kinder, better and l am yet to change and learn more. And if my life were to end tomorrow, I would go knowing that I truly lived....because I got to love you Rutendo.`
+So if you ever doubt it, even for a second, know this. A month with you has already changed me in ways I cannot explain. You have made me softer, kinder, better, and I am only just beginning to learn you. And if my life were to end tomorrow, I would go knowing that I truly lived....because I got to love you Rutendo.`
 
 type Props = {
   onBackToCover?: () => void
