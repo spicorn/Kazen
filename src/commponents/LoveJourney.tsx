@@ -4,24 +4,22 @@ import { ArrowLeft, ArrowRight, Heart } from '@phosphor-icons/react'
 import PageFlip from './PageFlip'
 import TapHearts from './TapHearts'
 import ScratchReveal from './ScratchReveal'
-import WhisperNote from './WhisperNote'
 import HeartBurst from './HeartBurst'
 import SaveMoment from './SaveMoment'
 import MusicDock from './MusicDock'
 import {
-  daysTogether,
   insideJokes,
   reasons,
   secretMessage,
   timeline,
   vow,
 } from '../loveData'
-import pic1 from '../assets/pic1.jpg'
-import pic2 from '../assets/pic2.jpg'
-import pic3 from '../assets/pic3.jpg'
-import pic5 from '../assets/pic5.jpg'
-import pic6 from '../assets/pic6.jpg'
-import dancel from '../assets/dancel.jpg'
+import pic1 from '../assets/pic1.jpeg'
+import pic2 from '../assets/pic2.jpeg'
+import pic3 from '../assets/pic3.jpeg'
+import pic5 from '../assets/pic5.jpeg'
+import pic6 from '../assets/pic6.jpeg'
+import dancel from '../assets/pic4.jpeg'
 
 type Props = {
   onBack: () => void
@@ -54,7 +52,7 @@ export default function LoveJourney({ onBack, playing, onToggleMusic }: Props) {
   const key = pages[page]
 
   const topNav = (
-    <header className="fixed inset-x-0 top-0 z-[60] border-b border-aura-border/80 bg-[#fffaf7]/95 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-[60] border-b border-aura-border/80 bg-[#fbf8ff]/95 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-aura-rose">
           <Heart weight="fill" className="size-3" />
@@ -78,7 +76,7 @@ export default function LoveJourney({ onBack, playing, onToggleMusic }: Props) {
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-[60] flex items-center justify-center px-3">
       <div
         data-no-tap-heart
-        className="pointer-events-auto flex items-center gap-2 rounded-full border border-aura-border bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(74,44,53,0.12)] backdrop-blur-md"
+        className="pointer-events-auto flex items-center gap-2 rounded-full border border-aura-border bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(76,53,110,0.12)] backdrop-blur-md"
       >
         <MusicDock compact playing={playing} onToggle={onToggleMusic} />
 
@@ -156,7 +154,7 @@ function Frame({
 }) {
   return (
     <div className={className}>
-      <div className="overflow-hidden rounded-[18px] border-[3px] border-white bg-white shadow-[0_14px_34px_rgba(74,44,53,0.14)]">
+      <div className="overflow-hidden rounded-[18px] border-[3px] border-white bg-white shadow-[0_14px_34px_rgba(76,53,110,0.14)]">
         <div className="relative">{children}</div>
         {caption && (
           <p className="bg-white px-3 py-2.5 text-center font-display text-sm italic text-aura-secondary">
@@ -182,7 +180,7 @@ function IntroPage() {
           Five little pages. Tap the hearts. Scratch a secret. Keep choosing us.
         </p>
         <p className="mt-5 font-display text-xl italic text-aura-rose">
-          {daysTogether()} days of us
+          Forever, my love
         </p>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
@@ -198,7 +196,7 @@ function IntroPage() {
       </div>
       <div className="lg:col-span-7">
         <Frame caption="Sunlight finds her first">
-          <img src={pic5} alt="Kazen" className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]" />
+          <img src={pic5} alt="Rutendo" className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]" />
         </Frame>
       </div>
     </div>
@@ -221,11 +219,11 @@ function UsPage() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-        <Frame caption="Suspect · always yours">
-          <img src={dancel} alt="Suspect" className="aspect-[4/5] w-full object-cover" />
+        <Frame caption="Dancel · always yours">
+          <img src={dancel} alt="Dancel" className="aspect-[4/5] w-full object-cover" />
         </Frame>
-        <Frame caption="Kazen · my soft place">
-          <img src={pic2} alt="Kazen" className="aspect-[4/5] w-full object-cover" />
+        <Frame caption="Rutendo · my soft place">
+          <img src={pic2} alt="Rutendo" className="aspect-[4/5] w-full object-cover" />
         </Frame>
       </div>
 
@@ -337,10 +335,6 @@ function SecretsPage() {
       <div className="mt-6">
         <ScratchReveal message={secretMessage} />
       </div>
-
-      <div className="mt-6">
-        <WhisperNote />
-      </div>
     </div>
   )
 }
@@ -366,7 +360,7 @@ function ClosingPage({ onBack }: { onBack: () => void }) {
 
       <div className="mx-auto mt-8 flex items-center gap-3">
         <div className="h-px w-10 bg-aura-border" />
-        <p className="font-display text-lg italic text-aura-rose">Yours, Suspect</p>
+        <p className="font-display text-lg italic text-aura-rose">Yours, Dancel</p>
         <div className="h-px w-10 bg-aura-border" />
       </div>
 
@@ -375,7 +369,7 @@ function ClosingPage({ onBack }: { onBack: () => void }) {
         <button
           data-no-tap-heart
           onClick={onBack}
-          className="inline-flex items-center gap-2.5 rounded-full bg-aura-deep px-6 py-2.5 text-sm font-medium text-white transition-transform active:scale-[0.98] hover:bg-[#3a2229]"
+          className="inline-flex items-center gap-2.5 rounded-full bg-aura-deep px-6 py-2.5 text-sm font-medium text-white transition-transform active:scale-[0.98] hover:bg-[#3d2a5c]"
         >
           Back to the letter
           <Heart weight="fill" className="size-3.5" />

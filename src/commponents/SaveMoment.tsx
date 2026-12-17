@@ -1,5 +1,4 @@
 import { DownloadSimple } from '@phosphor-icons/react'
-import { dedicationDate, daysTogether } from '../loveData'
 
 export default function SaveMoment() {
   const save = () => {
@@ -11,30 +10,29 @@ export default function SaveMoment() {
     if (!ctx) return
 
     const g = ctx.createLinearGradient(0, 0, size, size)
-    g.addColorStop(0, '#fff9f6')
-    g.addColorStop(1, '#f3e4dc')
+    g.addColorStop(0, '#fbf8ff')
+    g.addColorStop(1, '#e7dcf4')
     ctx.fillStyle = g
     ctx.fillRect(0, 0, size, size)
 
-    ctx.fillStyle = '#c45b74'
+    ctx.fillStyle = '#8b5fad'
     ctx.font = '500 22px Georgia, serif'
     ctx.textAlign = 'center'
     ctx.fillText('Our love book', size / 2, 210)
 
-    ctx.fillStyle = '#2a1f1c'
+    ctx.fillStyle = '#2c2438'
     ctx.font = '500 72px Georgia, serif'
-    ctx.fillText('Kazen', size / 2, 320)
+    ctx.fillText('Rutendo', size / 2, 320)
 
-    ctx.fillStyle = '#c45b74'
+    ctx.fillStyle = '#8b5fad'
     ctx.font = 'italic 48px Georgia, serif'
-    ctx.fillText('& Suspect', size / 2, 390)
+    ctx.fillText('& Dancel', size / 2, 390)
 
-    ctx.fillStyle = '#8a6f68'
+    ctx.fillStyle = '#7a6c8c'
     ctx.font = '400 24px Georgia, serif'
-    ctx.fillText(`${daysTogether()} days of us`, size / 2, 470)
-    ctx.fillText(dedicationDate, size / 2, 520)
+    ctx.fillText('Happily ever after', size / 2, 490)
 
-    ctx.fillStyle = '#c45b74'
+    ctx.fillStyle = '#8b5fad'
     ctx.beginPath()
     // simple heart
     const hx = size / 2
@@ -47,12 +45,12 @@ export default function SaveMoment() {
     ctx.bezierCurveTo(hx + s * 2, hy - s, hx, hy, hx, hy + s * 0.3)
     ctx.fill()
 
-    ctx.fillStyle = '#8a6f68'
+    ctx.fillStyle = '#7a6c8c'
     ctx.font = 'italic 28px Georgia, serif'
     ctx.fillText('always', size / 2, 720)
 
     const link = document.createElement('a')
-    link.download = 'kazen-and-suspect.png'
+    link.download = 'rutendo-and-dancel.png'
     link.href = canvas.toDataURL('image/png')
     link.click()
   }

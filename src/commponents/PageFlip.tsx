@@ -80,8 +80,8 @@ export default function PageFlip({
     <div className={`book-stage relative h-full min-h-[100dvh] w-full ${className}`}>
       <div
         aria-hidden
-        className="absolute inset-3 rounded-[20px] bg-[#efe4dc] sm:inset-5"
-        style={{ boxShadow: 'inset 0 0 0 1px rgba(232, 216, 208, 0.8)' }}
+        className="absolute inset-3 rounded-[20px] bg-[#e8dff4] sm:inset-5"
+        style={{ boxShadow: 'inset 0 0 0 1px rgba(221, 208, 236, 0.8)' }}
       />
       <div className={`book-page relative h-full min-h-[100dvh] w-full ${animClass}`}>
         {isSettled ? children : content}

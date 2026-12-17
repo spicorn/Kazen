@@ -1,14 +1,5 @@
 /** Tweak these — everything personal lives here. */
-export const togetherSince = '2024-06-15' // YYYY-MM-DD — your first real talk / together day
 export const songTitle = 'Zvikomborero'
-export const dedicationDate = 'For forever'
-
-export function daysTogether(since = togetherSince, now = new Date()): number {
-  const start = new Date(`${since}T12:00:00`)
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const origin = new Date(start.getFullYear(), start.getMonth(), start.getDate())
-  return Math.max(1, Math.floor((today.getTime() - origin.getTime()) / 86_400_000) + 1)
-}
 
 export const reasons = [
   'How you look at me like I am enough.',
@@ -29,9 +20,6 @@ export const secretMessage =
 
 export const vow =
   'I choose you on the soft mornings and the heavy nights. Keep writing this with me?'
-
-export const whisper =
-  'Hey love… if you are reading this, know I meant every word. You are my favorite forever.'
 
 export const timeline = [
   { when: 'First talk', note: 'Everything shifted.' },

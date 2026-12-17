@@ -26,7 +26,7 @@ export default function ScratchReveal({ message, label = 'Scratch for a secret' 
       const ctx = canvas.getContext('2d')
       if (!ctx) return
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.fillStyle = '#c45b74'
+      ctx.fillStyle = '#8b5fad'
       ctx.fillRect(0, 0, width, height)
       ctx.fillStyle = 'rgba(255,255,255,0.92)'
       ctx.font = '500 12px Inter, system-ui, sans-serif'

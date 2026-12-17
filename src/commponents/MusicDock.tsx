@@ -33,7 +33,7 @@ export default function MusicDock({ playing, onToggle, compact = false }: Props)
   return (
     <div
       data-no-tap-heart
-      className="pointer-events-auto fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-aura-border bg-white/95 px-3 py-2 shadow-[0_10px_30px_rgba(74,44,53,0.12)] backdrop-blur-md"
+      className="pointer-events-auto fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-aura-border bg-white/95 px-3 py-2 shadow-[0_10px_30px_rgba(76,53,110,0.12)] backdrop-blur-md"
     >
       <button
         onClick={onToggle}

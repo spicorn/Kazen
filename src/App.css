@@ -4,15 +4,15 @@
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 
-  --color-aura-bg: #fbf7f4;
-  --color-aura-muted: #f7f0eb;
-  --color-aura-subtle: #f0e6df;
-  --color-aura-border: #e8d8d0;
-  --color-aura-text: #2a1f1c;
-  --color-aura-secondary: #8a6f68;
-  --color-aura-ink: #5c3d48;
-  --color-aura-deep: #4a2c35;
-  --color-aura-rose: #c45b74;
-  --color-aura-blush: #f3d6de;
+  --color-aura-bg: #f6f3fb;
+  --color-aura-muted: #efe8f7;
+  --color-aura-subtle: #e6dcf3;
+  --color-aura-border: #ddd0ec;
+  --color-aura-text: #2c2438;
+  --color-aura-secondary: #7a6c8c;
+  --color-aura-ink: #5c4678;
+  --color-aura-deep: #4c356e;
+  --color-aura-rose: #8b5fad;
+  --color-aura-blush: #ead9f4;
   --ease-aura: cubic-bezier(0.32, 0.72, 0, 1);
 }

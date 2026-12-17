@@ -4,12 +4,12 @@ import ImageTrail from './ImageTrail'
 import LoveJourney from './LoveJourney'
 import PageFlip from './PageFlip'
 import MusicDock from './MusicDock'
-import pic1 from '../assets/pic1.jpg'
-import pic2 from '../assets/pic2.jpg'
-import pic3 from '../assets/pic3.jpg'
-import pic4 from '../assets/pic4.jpg'
-import pic5 from '../assets/pic5.jpg'
-import pic6 from '../assets/pic6.jpg'
+import pic1 from '../assets/pic1.jpeg'
+import pic2 from '../assets/pic2.jpeg'
+import pic3 from '../assets/pic3.jpeg'
+import pic4 from '../assets/pic4.jpeg'
+import pic5 from '../assets/pic5.jpeg'
+import pic6 from '../assets/pic6.jpeg'
 import song from '../assets/zvikomborero.mp3'
 
 const trailItems = [pic1, pic2, pic3, pic4, pic5, pic6, pic4, pic2]
@@ -29,7 +29,7 @@ If I could, I would wrap every moment we have shared in a box and keep it close 
 
 And maybe one day when you read this again, I want you to remember, I did not love you for how beautiful you are, though you are breathtaking, I loved you for how you made me feel. For how you looked at me like I was enough. For how you stood by me when you did not have to. For how you loved me even when I did not love myself enough.
 
-So if ever you doubt it even for a second just know this, you have changed me in ways I can never explain. You have made me softer, kinder, better and l am yet to change and learn more. And if my life were to end tomorrow, I would go knowing that I truly lived....because I got to love you Kazen.`
+So if ever you doubt it even for a second just know this, you have changed me in ways I can never explain. You have made me softer, kinder, better and l am yet to change and learn more. And if my life were to end tomorrow, I would go knowing that I truly lived....because I got to love you Rutendo.`
 
 type Props = {
   onBackToCover?: () => void
@@ -133,15 +133,15 @@ function Home({ onBackToCover }: Props) {
 
       <div className="relative z-10 w-full max-w-3xl">
         <div
-          className="relative overflow-hidden rounded-[22px] border border-aura-border bg-[#fffaf7]"
+          className="relative overflow-hidden rounded-[22px] border border-aura-border bg-[#fbf8ff]"
           style={{
             boxShadow:
-              '0 24px 50px rgba(74, 44, 53, 0.12), inset 0 1px 0 rgba(255,255,255,0.8)',
+              '0 24px 50px rgba(76, 53, 110, 0.12), inset 0 1px 0 rgba(255,255,255,0.8)',
           }}
         >
           <div
             aria-hidden
-            className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-[#4a2c35]/90 to-transparent sm:w-3"
+            className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-[#4c356e]/90 to-transparent sm:w-3"
           />
 
           <div className="relative pl-6 pr-4 py-6 sm:pl-9 sm:pr-7 sm:py-8">
@@ -165,7 +165,7 @@ function Home({ onBackToCover }: Props) {
                   <span className="flex size-8 items-center justify-center rounded-full bg-aura-blush">
                     <Heart weight="fill" className="size-3.5 text-aura-rose" />
                   </span>
-                  <span className="font-display text-xl text-aura-text">Dear Kazen,</span>
+                  <span className="font-display text-xl text-aura-text">Dear Rutendo,</span>
                 </div>
 
                 <div className="relative mb-6">
@@ -174,7 +174,7 @@ function Home({ onBackToCover }: Props) {
                     onScroll={handleLetterScroll}
                     style={{
                       scrollbarWidth: 'thin',
-                      scrollbarColor: '#e8d8d0 transparent',
+                      scrollbarColor: '#ddd0ec transparent',
                     }}
                   >
                     <p className="whitespace-pre-line text-[15px] leading-[1.8] text-aura-text/90 sm:text-base">
@@ -220,11 +220,11 @@ function Home({ onBackToCover }: Props) {
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-aura-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-display text-lg italic text-aura-rose">Yours, Suspect</p>
+                  <p className="font-display text-lg italic text-aura-rose">Yours, Dancel</p>
 
                   <button
                     onClick={openJourney}
-                    className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-aura-deep px-5 py-3 text-sm font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#3a2229] active:scale-[0.98]"
+                    className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-aura-deep px-5 py-3 text-sm font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#3d2a5c] active:scale-[0.98]"
                   >
                     Turn the page
                     <span className="flex size-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5">
@@ -235,11 +235,14 @@ function Home({ onBackToCover }: Props) {
               </div>
 
               <div className="hidden shrink-0 lg:block">
-                <div className="overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_14px_30px_rgba(74,44,53,0.14)]">
-                  <img src={pic2} alt="Kazen" className="h-52 w-44 object-cover" />
+                <div className="overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_14px_30px_rgba(76,53,110,0.14)]">
+                  <img src={pic2} alt="Rutendo and Dancel" className="h-52 w-44 object-cover" />
                 </div>
-                <p className="mt-3 text-center font-display text-base italic text-aura-secondary">
-                  Kazen
+                <p className="mt-3 w-44 text-center font-display text-base leading-[0.95] text-aura-text">
+                  Rutendo
+                  <span className="mt-0.5 block text-[0.78em] italic leading-tight text-aura-rose">
+                    &amp; Dancel
+                  </span>
                 </p>
               </div>
             </div>

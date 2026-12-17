@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Heart, BookOpen } from '@phosphor-icons/react'
-import dancel from '../assets/dancel.jpg'
-import pic5 from '../assets/pic5.jpg'
+import dancel from '../assets/pic1.jpeg'
+import pic5 from '../assets/pic5.jpeg'
 import AmbientHearts from './AmbientHearts'
-import { dedicationDate, daysTogether } from '../loveData'
 
 type Props = {
   onOpen: () => void
@@ -11,7 +10,6 @@ type Props = {
 
 export default function Welcome({ onOpen }: Props) {
   const [visible, setVisible] = useState(false)
-  const days = daysTogether()
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -36,15 +34,15 @@ export default function Welcome({ onOpen }: Props) {
         }`}
       >
         <div
-          className="relative overflow-hidden rounded-[22px] border border-aura-border bg-gradient-to-br from-[#fff9f6] via-[#fbf3ef] to-[#f3e4dc]"
+          className="relative overflow-hidden rounded-[22px] border border-aura-border bg-gradient-to-br from-[#fbf8ff] via-[#f3ecf9] to-[#e7dcf4]"
           style={{
             boxShadow:
-              '0 30px 60px rgba(74, 44, 53, 0.14), 0 8px 20px rgba(74, 44, 53, 0.08), inset 0 1px 0 rgba(255,255,255,0.7)',
+              '0 30px 60px rgba(76, 53, 110, 0.14), 0 8px 20px rgba(76, 53, 110, 0.08), inset 0 1px 0 rgba(255,255,255,0.7)',
           }}
         >
           <div
             aria-hidden
-            className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#4a2c35] via-[#6b3f4c] to-transparent opacity-90 sm:w-4"
+            className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#4c356e] via-[#6d5290] to-transparent opacity-90 sm:w-4"
           />
           <div
             aria-hidden
@@ -61,22 +59,22 @@ export default function Welcome({ onOpen }: Props) {
 
             <div className="relative mx-auto mt-8 flex w-full max-w-[280px] items-end justify-center">
               <div
-                className="relative z-10 -mr-4 overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_12px_30px_rgba(74,44,53,0.16)]"
+                className="relative z-10 -mr-4 overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_12px_30px_rgba(76,53,110,0.16)]"
                 style={{ width: '48%' }}
               >
                 <img
                   src={dancel}
-                  alt="Suspect"
+                  alt="Dancel"
                   className="aspect-[3/4] w-full object-cover"
                 />
               </div>
               <div
-                className="relative z-20 -ml-4 overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_16px_36px_rgba(74,44,53,0.18)]"
+                className="relative z-20 -ml-4 overflow-hidden rounded-[18px] border-[3px] border-white shadow-[0_16px_36px_rgba(76,53,110,0.18)]"
                 style={{ width: '52%' }}
               >
                 <img
                   src={pic5}
-                  alt="Kazen"
+                  alt="Rutendo"
                   className="aspect-[3/4] w-full object-cover"
                 />
               </div>
@@ -90,16 +88,16 @@ export default function Welcome({ onOpen }: Props) {
                 For my love
               </p>
               <h1 className="font-display mt-3 text-[clamp(2.6rem,10vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.01em] text-aura-text">
-                Kazen
+                Rutendo
                 <span className="mt-1 block pb-1 text-[0.72em] italic leading-[1.15] text-aura-rose">
-                  &amp; Suspect
+                  &amp; Dancel
                 </span>
               </h1>
               <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-aura-secondary">
                 A little book of us. Letters, laughter and every soft reason I choose you.
               </p>
               <p className="mt-4 font-display text-base italic text-aura-rose">
-                {days} days of us · {dedicationDate}
+                Happily ever after
               </p>
             </div>
 
@@ -111,7 +109,7 @@ export default function Welcome({ onOpen }: Props) {
 
             <button
               onClick={onOpen}
-              className="group mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-aura-deep px-6 py-3.5 text-sm font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#3a2229] active:scale-[0.98]"
+              className="group mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-aura-deep px-6 py-3.5 text-sm font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#3d2a5c] active:scale-[0.98]"
             >
               Open our book
               <span className="flex size-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-105">
